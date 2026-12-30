@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%236430e0'/%3E%3Cpath d='M8.5 5.5a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6-6z' transform='translate(2 2)' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&text=%ED%91%B8%EC%8C%A4&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<script>try{const m=JSON.parse(localStorage.getItem('gst_mode'));if(m==='dark'||m==='light')document.documentElement.dataset.mode=m}catch(e){}</script>
+<script>try{const m=JSON.parse(localStorage.getItem('gst_mode'));document.documentElement.dataset.mode=m==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.mode='light'}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f3fd,#110c1b);--s1:light-dark(#fff,#1a1428);--s2:light-dark(#f0ebfb,#261d3a);--line:light-dark(#e2daf4,#352a4e);
@@ -164,6 +164,83 @@ textarea{height:92px;padding:12px 14px;resize:vertical}::placeholder{color:var(-
 .addbar,.nameform{grid-template-columns:minmax(0,1fr);padding:18px}.grp{padding:18px}.btn{padding:0 12px}
 .it{grid-template-columns:minmax(0,1fr) auto auto}.it input[data-memo]{grid-column:1/-1;order:4}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* ---- 다듬은 화면 ---- */
+:root{--sh:0 1px 2px light-dark(#2a125710,#0000),0 14px 34px -18px light-dark(#3b1a8a3d,#0009);--shH:0 2px 4px light-dark(#2a125714,#0000),0 24px 44px -18px light-dark(#3b1a8a66,#000c);--ez:cubic-bezier(.2,.8,.2,1);
+--cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 130'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23cdb8ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23a583ff'/%3E%3Cstop offset='1' stop-color='%234a1cb8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M65 5h85v120H65A60 60 0 0 1 65 5z' fill='url(%23a)'/%3E%3Cpath d='M150 5h85a60 60 0 0 1 0 120h-85z' fill='url(%23b)'/%3E%3Cpath d='M146 5h8v120h-8z' fill='%232d0f7a' opacity='.22'/%3E%3Cpath d='M62 24h172' stroke='%23fff' stroke-width='11' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}
+.side{background-image:linear-gradient(180deg,light-dark(#6431e2,#1d1530),light-dark(#4318a6,#140e20))}
+h1{font-size:clamp(27px,3.2vw,41px);line-height:1.15}.lead{margin-top:10px}
+.head{margin-bottom:28px}
+.box{border-color:light-dark(#e9e2f8,#2f2547)}
+.ar{font-style:normal;display:inline-block}
+
+.steps,.rank{position:relative}
+.side .steps::before,.rank::before,.tabs::before{content:"";position:absolute;left:0;top:0;opacity:var(--go,0);pointer-events:none;transform:translate(var(--gx,0),var(--gy,0));width:var(--gw,0);height:var(--gh,0);border-radius:12px}
+.side .steps::before{background:var(--sideOn);box-shadow:0 10px 22px -10px #0006}
+.rank::before{background:var(--accS);box-shadow:inset 0 0 0 1px light-dark(#d6c4ff,#4d3a80)}
+.steps a,.rank button{position:relative;z-index:1}
+.side .steps a[aria-current=page],.side .steps a[aria-current=page]:hover{background:none;color:var(--sideOnT)}
+.rank button[aria-pressed=true],.rank button[aria-pressed=true]:hover{background:none}
+.tabs{position:fixed}.tabs::before{background:var(--accS);height:54px}
+
+.mode{position:relative}.mode::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:9px;background:var(--sideOn);box-shadow:0 4px 10px -4px #0005}
+.mode:has([data-setmode=dark][aria-pressed=true])::before{transform:translateX(100%)}
+.mode button{position:relative}.mode button[aria-pressed=true]{background:none}
+
+.tops{gap:16px;margin-bottom:20px}
+.tops button{position:relative;overflow:hidden;min-height:176px;padding:22px 24px;isolation:isolate;border-radius:20px}
+.tops button:first-child{background:linear-gradient(120deg,light-dark(#6a36ea,#7544f0),light-dark(#4c1cc0,#4c1cc0));border-color:#0000}
+.tops button:first-child::before{content:"";position:absolute;z-index:-1;right:-34px;top:50%;width:min(56%,270px);aspect-ratio:300/130;background:var(--cap) center/contain no-repeat;transform:translateY(-50%) rotate(-28deg);filter:drop-shadow(0 22px 20px #1f075c80)}
+.tops button::after,.btn.pri::after,.nm2::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),light-dark(#6430e01f,#b196ff2e),#0000 70%)}
+.tops button:first-child::after,.btn.pri::after{background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),#ffffff3d,#0000 70%)}
+.tops strong{font-size:21px}.tops em{font-size:clamp(34px,4vw,54px)}
+.tops .tp{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.tops button:first-child .tp{max-width:58%}
+
+.boxh{padding:18px 24px;font-size:17px}
+.rank button{padding:12px 14px}
+.bar{height:10px;border-radius:5px}.bar i{border-radius:5px;transform-origin:0 50%;background:linear-gradient(90deg,light-dark(#8a5cf5,#7544f0),light-dark(#5a25d8,#b196ff))}
+.nm{font-size:16.5px}.nm small u{background:light-dark(#e2f5ec,#12382b);padding:1px 7px;border-radius:6px}
+.v{font-size:17px}
+.detail h2{font-size:34px}
+.kpi{gap:0;border-block:1px solid var(--line);margin-bottom:18px}
+.kpi div{background:none;border-radius:0;padding:14px 4px 14px 16px;border-left:1px solid var(--line)}.kpi div:first-child{border-left:0;padding-left:0}.kpi b{font-size:30px}
+.mix{height:34px}.mall{border-radius:18px;padding:18px}
+.btn.pri{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 10px 20px -12px light-dark(#4c1cc0,#000)}
+.nm2{position:relative;isolation:isolate;display:flex;flex-direction:column}
+select,input[type=text],input[type=search],textarea{outline-offset:0}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:4px solid light-dark(#6430e026,#b196ff33)}
+.sw *{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(hover:hover){
+.tops button:hover{border-color:light-dark(#c3abff,#6a4fb0);box-shadow:var(--shH);transform:translateY(-4px)}.tops button:first-child:hover{border-color:#0000}
+.tops button:hover::after,.btn.pri:hover::after,.nm2:hover::after{opacity:1}
+.tops button:first-child:hover::before{transform:translate(-4px,-54%) rotate(-16deg) scale(1.06)}
+.rank button:hover .nm{transform:translateX(5px)}.rank button:hover .bar{transform:scaleY(1.3)}.rank button:hover .no{color:var(--acc)}
+.side .steps a:hover svg{transform:scale(1.15) rotate(-5deg)}.logo:hover b{transform:skewX(-7deg) translateY(-2px)}
+.btn:hover,.save:hover,.mall .q a:hover{transform:translateY(-2px)}.btn:hover{box-shadow:0 12px 22px -14px light-dark(#4c1cc0b0,#000)}.btn.pri:hover{box-shadow:0 16px 26px -12px light-dark(#4c1cc0cc,#000)}
+.btn:disabled:hover{transform:none}
+.btn:hover .ar,.mall .q a:hover .ar,.op:hover .ar{transform:translate(3px,-3px)}.btn:hover .ar.r{transform:translateX(5px)}
+.chip:hover{transform:translateY(-1px);color:var(--acc)}.chip[aria-pressed=true]:hover{color:#fff}
+.nm2:hover{transform:translateY(-3px);box-shadow:var(--shH)}
+.lg:hover{transform:translateY(-4px);box-shadow:var(--shH)}.lg:hover svg{transform:scale(1.04)}
+.pal button:hover i{transform:scale(1.18)}
+}
+.btn:active,.save:active,.chip:active,.tops button:active,.nm2:active,.mode button:active{transform:scale(.97)}.rank button:active{transform:scale(.99)}
+.lg svg{position:relative}.lg .cap{position:relative;background:var(--s1)}
+@media(prefers-reduced-motion:no-preference){
+.gl::before{transition:transform .46s var(--ez),width .46s var(--ez),height .46s var(--ez),opacity .2s}
+.mode::before{transition:transform .4s var(--ez)}
+.tops button,.nm2,.lg{transition:transform .38s var(--ez),box-shadow .38s var(--ez),border-color .2s,background-color .25s}
+.tops button::before{transition:transform .8s var(--ez)}
+.tops button::after,.btn::after,.nm2::after{transition:opacity .3s}
+.btn,.save,.chip,.mall .q a,.more{transition:transform .26s var(--ez),box-shadow .26s var(--ez),background-color .2s,border-color .2s,color .2s}
+.rank button,.steps a,.mode button,input,select,textarea{transition:background-color .2s,color .25s,border-color .2s,transform .26s var(--ez)}
+.nm,.bar,.no,.ar,.steps svg,.logo b,.pal i,.lg svg{transition:transform .36s var(--ez),color .2s}
+}
+@media(prefers-reduced-motion:reduce){.btn:hover,.save:hover,.chip:hover,.nm2:hover,.lg:hover,.tops button:hover,.lg:hover svg,.rank button:hover .nm{transform:none}}
+@media(max-width:1180px) and (min-width:861px){.detail h2{font-size:30px}}
+@media(max-width:600px){.tops{gap:10px}.tops button{min-height:140px;padding:16px}.tops button:first-child{min-height:158px;padding:20px}.tops button:first-child::before{width:165px;right:-26px;top:46%}.kpi div{padding:12px 4px 12px 12px}.kpi b{font-size:25px}.detail h2{font-size:28px}.boxh{padding:16px 18px}}
 .ai{margin-top:18px;padding:18px 26px}@media(max-width:640px){.ai{padding:16px 18px}}.ai summary{cursor:pointer;font-weight:700}.ai summary span{font-weight:500;color:var(--mute);margin-left:8px}
 .ai ol{margin:14px 0;padding-left:20px;color:var(--sub);line-height:1.8}.ai ol a{color:var(--acc);text-decoration:underline}
 .ai .kr{display:flex;gap:8px;flex-wrap:wrap}.ai .kr input{flex:1 1 220px;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);font:inherit}.ai p{margin:12px 0 0}
@@ -238,7 +315,7 @@ textarea{height:92px;padding:12px 14px;resize:vertical}::placeholder{color:var(-
 <div class="f"><label for="aUrl">상품 주소 또는 이름</label><input type="text" id="aUrl" placeholder="복사한 상품 주소 붙여 넣기"></div>
 <div class="f"><label for="aMemo">메모 <span class="meta">선택</span></label><input type="text" id="aMemo" placeholder="최소 수량, 견적 요청"></div>
 <button class="btn pri" type="submit">추가</button>
-<p class="fine" id="aMsg"><a id="aGo" href="https://gonyb2b.com/" target="_blank" rel="noopener">건온연B2B 열기 ↗</a> 상품 페이지의 주소를 복사해 위 칸에 붙여 넣으세요. 상품 이름만 적어도 됩니다.</p>
+<p class="fine" id="aMsg"><a id="aGo" href="https://gonyb2b.com/" target="_blank" rel="noopener">건온연B2B 열기 <i class="ar">↗</i></a> 상품 페이지의 주소를 복사해 위 칸에 붙여 넣으세요. 상품 이름만 적어도 됩니다.</p>
 </form>
 <div class="box gap" id="myList"></div>
 </section>
@@ -248,6 +325,48 @@ textarea{height:92px;padding:12px 14px;resize:vertical}::placeholder{color:var(-
 {
 const D={"ing":[{"ing":"프로바이오틱스","cat":"다이어트","n":42,"tv":19,"tc":23,"pr":7,"chn":12,"nf":12,"top":"비에날씬(BNR17) 다이어트 유산균, 락토핏 유산균, 원더씬 다이어트 유산균","gs":"","score":42,"prods":[{"n":"비에날씬(BNR17) 다이어트 유산균","br":"에이스바이옴","c":14,"tv":9,"p":376000,"gs":""},{"n":"락토핏 유산균","br":"종근당건강","c":8,"tv":4,"p":89100,"gs":""},{"n":"원더씬 다이어트 유산균","br":"유한양행","c":4,"tv":1,"p":264000,"gs":""},{"n":"여에스더 뇌 유산균","br":"여에스더","c":3,"tv":0,"p":318000,"gs":""}]},{"ing":"마그네슘","cat":"마그네슘","n":41,"tv":16,"tc":25,"pr":9,"chn":13,"nf":12,"top":"닥터슈퍼칸 활력파워 마그네슘, 이시형 박사의 인생 마그네슘, 오한진 백세 마그네슘","gs":"","score":41,"prods":[{"n":"닥터슈퍼칸 활력파워 마그네슘","br":"HL사이언스","c":10,"tv":3,"p":35000,"gs":""},{"n":"이시형 박사의 인생 마그네슘","br":"이시형","c":9,"tv":7,"p":52000,"gs":""},{"n":"오한진 백세 마그네슘","br":"로지나(RODZINA)","c":9,"tv":2,"p":231570,"gs":""},{"n":"여에스더 마그네슘","br":"여에스더","c":3,"tv":2,"p":81880,"gs":""}]},{"ing":"콘드로이친·MBP","cat":"관절·뼈","n":30,"tv":8,"tc":22,"pr":5,"chn":14,"nf":3,"top":"닥터린 콘드로이친 콘레이티 MBP, 관절엔 콘드로이친 1200, 뼈엔 엠비피 MBP","gs":"","score":30,"prods":[{"n":"닥터린 콘드로이친 콘레이티 MBP","br":"닥터린","c":22,"tv":2,"p":122630,"gs":""},{"n":"관절엔 콘드로이친 1200","br":"뉴트리코어","c":4,"tv":3,"p":99000,"gs":""},{"n":"뼈엔 엠비피 MBP","br":"뉴트리코어","c":3,"tv":2,"p":422280,"gs":""},{"n":"트리플 콘드로이친 1200","br":"트리플","c":1,"tv":1,"p":159000,"gs":""}]},{"ing":"곡물발효효소(파로·카무트)","cat":"효소","n":27,"tv":10,"tc":17,"pr":6,"chn":12,"nf":2,"top":"골드 파로효소, 카무트 효소","gs":"","score":27,"prods":[{"n":"골드 파로효소","br":"그레인온","c":22,"tv":10,"p":15000,"gs":""},{"n":"카무트 효소","br":"카무트 효소","c":5,"tv":0,"p":99000,"gs":""}]},{"ing":"루테인·지아잔틴","cat":"눈","n":14,"tv":0,"tc":14,"pr":3,"chn":5,"nf":2,"top":"토비콤 루테인지아잔틴, 아스타루지","gs":"","score":14,"prods":[{"n":"토비콤 루테인지아잔틴","br":"안국약품","c":13,"tv":0,"p":137640,"gs":""},{"n":"아스타루지","br":"대원제약","c":1,"tv":0,"p":124200,"gs":""}]},{"ing":"진액(흑염소·녹용·상황·맥문동)","cat":"홍삼·녹용·진액","n":13,"tv":6,"tc":7,"pr":3,"chn":9,"nf":6,"top":"이경제 흑염소진액, 김오곤 녹용홍삼 원데이샷, 이경제 더힘찬 녹용","gs":"","score":13,"prods":[{"n":"이경제 흑염소진액","br":"이경제","c":4,"tv":3,"p":179000,"gs":""},{"n":"김오곤 녹용홍삼 원데이샷","br":"김오곤","c":2,"tv":0,"p":92070,"gs":""},{"n":"이경제 더힘찬 녹용","br":"이경제","c":1,"tv":1,"p":209000,"gs":""},{"n":"더 흑염소 진액 골드","br":"더 흑염소","c":1,"tv":1,"p":198000,"gs":""}]},{"ing":"파라다이스 그레인(6-파라돌)","cat":"다이어트","n":11,"tv":7,"tc":4,"pr":5,"chn":5,"nf":1,"top":"파라다이스 그레인 버닝","gs":"","score":11,"prods":[{"n":"파라다이스 그레인 버닝","br":"데이즈온","c":11,"tv":7,"p":148570,"gs":""}]},{"ing":"대마종자유","cat":"오메가3·혈행","n":10,"tv":5,"tc":5,"pr":0,"chn":9,"nf":4,"top":"비너지 대마종자유, 하이퍼셀 대마종자유, 대마종자유","gs":"","score":10,"prods":[{"n":"비너지 대마종자유","br":"휴럼","c":4,"tv":0,"p":111220,"gs":""},{"n":"하이퍼셀 대마종자유","br":"닥터린","c":3,"tv":3,"p":233827,"gs":""},{"n":"대마종자유","br":"대마종자유","c":2,"tv":2,"p":134000,"gs":""},{"n":"프리미엄 대마종자유1000 12","br":"프리미엄","c":1,"tv":0,"p":99000,"gs":""}]},{"ing":"홍화씨유","cat":"관절·뼈","n":8,"tv":2,"tc":6,"pr":2,"chn":5,"nf":1,"top":"유기농 홍화씨오일","gs":"","score":8,"prods":[{"n":"유기농 홍화씨오일","br":"데이즈온","c":8,"tv":2,"p":204840,"gs":""}]},{"ing":"콜라겐","cat":"콜라겐·이너뷰티","n":8,"tv":2,"tc":6,"pr":2,"chn":3,"nf":2,"top":"더마 PDRN 콜라겐 시그니처, 에버콜라겐 인앤업 프라임","gs":"","score":8,"prods":[{"n":"더마 PDRN 콜라겐 시그니처","br":"더마 PDRN","c":6,"tv":0,"p":68000,"gs":""},{"n":"에버콜라겐 인앤업 프라임","br":"뉴트리","c":2,"tv":2,"p":579000,"gs":""}]},{"ing":"오메가3(EPA·DHA)","cat":"오메가3·혈행","n":7,"tv":3,"tc":4,"pr":0,"chn":4,"nf":2,"top":"알티지 오메가3 비타민D, 여에스더 알티지 오메가3","gs":"","score":7,"prods":[{"n":"알티지 오메가3 비타민D","br":"종근당건강","c":4,"tv":0,"p":103000,"gs":""},{"n":"여에스더 알티지 오메가3","br":"여에스더","c":3,"tv":3,"p":89000,"gs":""}]},{"ing":"글루타치온","cat":"콜라겐·이너뷰티","n":6,"tv":6,"tc":0,"pr":1,"chn":5,"nf":1,"top":"여에스더 글루타치온 다이렉트","gs":"","score":6,"prods":[{"n":"여에스더 글루타치온 다이렉트","br":"여에스더","c":6,"tv":6,"p":259000,"gs":""}]},{"ing":"비타민","cat":"비타민·종합","n":6,"tv":4,"tc":2,"pr":2,"chn":6,"nf":4,"top":"하루틴 리포좀 비타민, 트루바이타민 올인원, 그린 아세로라C","gs":"","score":6,"prods":[{"n":"하루틴 리포좀 비타민","br":"하루틴","c":2,"tv":1,"p":199000,"gs":""},{"n":"트루바이타민 올인원","br":"덴프스","c":2,"tv":1,"p":250200,"gs":""},{"n":"그린 아세로라C","br":"데이즈온","c":1,"tv":1,"p":223200,"gs":""},{"n":"디데이 비타민C 1000","br":"뉴트리","c":1,"tv":1,"p":17900,"gs":""}]},{"ing":"관절 개별원료(DEM)","cat":"관절·뼈","n":5,"tv":5,"tc":0,"pr":1,"chn":4,"nf":3,"top":"관절엔 난각막 DEM, 관절엔 조인트웍스, 관절엔 아나파랙틴","gs":"","score":5,"prods":[{"n":"관절엔 난각막 DEM","br":"뉴트리코어","c":3,"tv":3,"p":550160,"gs":""},{"n":"관절엔 조인트웍스","br":"대원제약","c":1,"tv":1,"p":309000,"gs":""},{"n":"관절엔 아나파랙틴","br":"아나파랙틴","c":1,"tv":1,"p":359000,"gs":""}]},{"ing":"포스파티딜세린","cat":"두뇌·인지","n":5,"tv":5,"tc":0,"pr":1,"chn":1,"nf":1,"top":"두뇌엔 닥터PS","gs":"","score":5,"prods":[{"n":"두뇌엔 닥터PS","br":"닥터PS","c":5,"tv":5,"p":198000,"gs":""}]},{"ing":"한방·기타 다이어트","cat":"다이어트","n":5,"tv":2,"tc":3,"pr":1,"chn":4,"nf":4,"top":"김오곤 한방 다이어트 블랙, 다이어트엔 아프리카망고, 김소형 온감환 다이어트","gs":"","score":5,"prods":[{"n":"김오곤 한방 다이어트 블랙","br":"김오곤","c":2,"tv":0,"p":94000,"gs":""},{"n":"다이어트엔 아프리카망고","br":"프롬바이오","c":1,"tv":1,"p":349000,"gs":""},{"n":"김소형 온감환 다이어트","br":"김소형원방","c":1,"tv":0,"p":98000,"gs":""},{"n":"레몬버베나 다이어트&애사비","br":"마이토스","c":1,"tv":1,"p":179910,"gs":""}]},{"ing":"여주","cat":"혈당","n":4,"tv":4,"tc":0,"pr":1,"chn":1,"nf":2,"top":"당찬여주, 당킬라 여주환","gs":"","score":4,"prods":[{"n":"당찬여주","br":"당찬여주","c":3,"tv":3,"p":69000,"gs":""},{"n":"당킬라 여주환","br":"핏업","c":1,"tv":1,"p":198000,"gs":""}]},{"ing":"홍삼","cat":"홍삼·녹용·진액","n":4,"tv":2,"tc":2,"pr":0,"chn":3,"nf":2,"top":"홍삼진고 데일리스틱, 진세노 오구 홍삼농축액","gs":"","score":4,"prods":[{"n":"홍삼진고 데일리스틱","br":"홍삼진고","c":3,"tv":2,"p":353740,"gs":""},{"n":"진세노 오구 홍삼농축액","br":"고려인삼과학","c":1,"tv":0,"p":729000,"gs":""}]},{"ing":"어린이 성장 원료","cat":"기타 기능성","n":2,"tv":2,"tc":0,"pr":0,"chn":2,"nf":2,"top":"하이앤그로우 스틱, 뉴온 매직키드","gs":"","score":2,"prods":[{"n":"하이앤그로우 스틱","br":"에스더포뮬러","c":1,"tv":1,"p":438840,"gs":""},{"n":"뉴온 매직키드","br":"뉴온","c":1,"tv":1,"p":998000,"gs":""}]},{"ing":"폴리코사놀","cat":"오메가3·혈행","n":2,"tv":1,"tc":1,"pr":0,"chn":2,"nf":1,"top":"레이델 폴리코사놀","gs":"","score":2,"prods":[{"n":"레이델 폴리코사놀","br":"레이델","c":2,"tv":1,"p":229000,"gs":""}]},{"ing":"밀크씨슬","cat":"간","n":2,"tv":0,"tc":2,"pr":0,"chn":1,"nf":1,"top":"헬씨칸 밀크씨슬","gs":"","score":2,"prods":[{"n":"헬씨칸 밀크씨슬","br":"종근당건강","c":2,"tv":0,"p":101370,"gs":""}]},{"ing":"코엔자임Q10","cat":"오메가3·혈행","n":1,"tv":1,"tc":0,"pr":0,"chn":1,"nf":1,"top":"하이퍼셀 코엔자임Q10","gs":"","score":1,"prods":[{"n":"하이퍼셀 코엔자임Q10","br":"뉴트리코어","c":1,"tv":1,"p":249000,"gs":""}]},{"ing":"알부민(단백질)","cat":"기타 기능성","n":1,"tv":0,"tc":1,"pr":0,"chn":1,"nf":1,"top":"오한진 백세 알부민","gs":"","score":1,"prods":[{"n":"오한진 백세 알부민","br":"로지나(RODZINA)","c":1,"tv":0,"p":258000,"gs":""}]}],"base":"2026-12-30 18:31","range":"12/25~12/29","total":254};
 const $=id=>document.getElementById(id);
+// 움직임. 바뀐 부분만 움직이고, 기기에서 "동작 줄이기"를 켜면 모두 끈다
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),EZ='cubic-bezier(.2,.8,.2,1)';
+const ani=(el,k,o)=>el&&el.animate&&!RM.matches?el.animate(k,{duration:460,easing:EZ,fill:'backwards',...o}):null;
+const enter=(els,y=14,gap=35,delay=0)=>[...els].forEach((el,i)=>ani(el,[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{delay:delay+Math.min(i,14)*gap}));
+// 선택 표시가 고른 자리로 미끄러져 간다
+function glide(box,q){if(!box||!box.offsetHeight)return;const f=box.querySelector(q),t=f&&(f.closest('li')||f);box.style.setProperty('--go',t?1:0);if(!t)return;
+ for(const [k,v] of [['x',t.offsetLeft],['y',t.offsetTop],['w',t.offsetWidth],['h',t.offsetHeight]])box.style.setProperty('--g'+k,v+'px');
+ if(!box.classList.contains('gl'))requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('gl')))}
+const glides=()=>{glide($('rank'),'[aria-pressed=true]');document.querySelectorAll('.steps').forEach(n=>glide(n,'[aria-current=page]'))};
+const glideRO=new ResizeObserver(glides);glideRO.observe($('rank'));document.querySelectorAll('.steps').forEach(n=>glideRO.observe(n));
+function setTops(html){const el=$('tops'),t=document.createElement('template');t.innerHTML=html;
+ if(el.children.length){[...t.content.children].forEach((b,i)=>el.children[i].setAttribute('aria-pressed',b.getAttribute('aria-pressed')));return}
+ el.replaceChildren(t.content);enter(el.children,22,80);if(RM.matches)return;
+ el.querySelectorAll('em').forEach((em,i)=>{const nd=em.firstChild,to=+nd.data,t0=performance.now()+i*80;const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/900));nd.data=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function setRank(html){const ul=$('rank'),t=document.createElement('template');t.innerHTML=html;
+ const old=new Map([...ul.children].filter(l=>l.dataset.k).map(l=>[l.dataset.k,l])),pos=new Map([...old].map(([k,l])=>[k,l.offsetTop])),fresh=[];
+ const out=[...t.content.children].map(li=>{const b=li.querySelector('[data-ing]');if(!b)return li;const k=li.dataset.k=b.dataset.ing,o=old.get(k);if(!o){fresh.push(li);return li}
+  o.firstElementChild.setAttribute('aria-pressed',b.getAttribute('aria-pressed'));return o});
+ if(out.length!==ul.children.length||out.some((l,i)=>l!==ul.children[i])){ul.replaceChildren(...out);
+  out.forEach(l=>{const d=pos.has(l.dataset.k)?pos.get(l.dataset.k)-l.offsetTop:0;if(d)ani(l,[{transform:`translateY(${d}px)`},{transform:'none'}],{duration:520})});
+  enter(fresh,12,32);fresh.forEach((l,i)=>ani(l.querySelector('.bar i'),[{transform:'scaleX(0)'},{transform:'none'}],{duration:900,delay:140+Math.min(i,14)*45}))}
+ glide(ul,'[aria-pressed=true]')}
+let fxSel='',fxAt=0;
+function fxDetail(){const now=performance.now();if(fxSel===sel&&now-fxAt>150)return;if(fxSel!==sel)fxAt=now;fxSel=sel;const d=$('detail');
+ enter(d.children,12,38);enter(d.querySelectorAll('.kpi div'),10,60,90);enter(d.querySelectorAll('.prods li'),10,55,200);
+ ani(d.querySelector('.mix'),[{clipPath:'inset(0 100% 0 0 round 10px)'},{clipPath:'inset(0 0 0 0 round 10px)'}],{duration:800,delay:180})}
+function fxRoute(v){enter($('v-'+v).children,14,60);glides()}
+function fxBrand(){enter($('bOut').querySelectorAll('.out>:not(dl),.rows>div'),14,45);$('bOut').querySelectorAll('.sw i').forEach((s,i)=>ani(s,[{transform:'scale(0) rotate(-40deg)'},{transform:'none'}],{delay:420+i*80,easing:'cubic-bezier(.3,1.6,.5,1)'}))}
+let nmList=null,lgKey='';
+function fxLogos(){const k=cur&&cur.name;if(k!==lgKey){lgKey=k;enter($('logos').children,18,70)}else $('logos').querySelectorAll('svg').forEach((s,i)=>ani(s,[{opacity:.2},{opacity:1}],{duration:320,delay:i*40}))}
+// 저장하면 책갈피가 톡 튀고 숫자가 커졌다 돌아온다
+document.addEventListener('click',e=>{if(e.target.closest('.save'))requestAnimationFrame(()=>ani($('detail').querySelector('.save svg'),[{transform:'scale(.4) rotate(-18deg)'},{transform:'scale(1.35)'},{transform:'none'}],{duration:480}))});
+const bump=new MutationObserver(m=>new Set(m.map(x=>x.target)).forEach(b=>ani(b,[{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'none'}],{duration:420})));
+document.querySelectorAll('[data-myn]').forEach(b=>bump.observe(b,{childList:true}));
+// 마우스를 따라다니는 빛
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.tops button,.btn.pri,.nm2');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+// 라이트·다크가 누른 자리에서 동그랗게 퍼진다
+function swapMode(run,ev){const R=document.documentElement;if(RM.matches||!document.startViewTransition){run();return}
+ const b=ev.currentTarget.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ R.classList.add('sw');const v=document.startViewTransition(run);
+ v.ready.then(()=>R.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:620,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+ v.finished.catch(()=>{}).then(()=>R.classList.remove('sw'))}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>n?Math.round(n).toLocaleString('ko-KR')+'원':'';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('gst_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('gst_'+k,JSON.stringify(v))}catch(e){}}};
@@ -272,8 +391,8 @@ function rank(){const q=$('q').value.trim().toLowerCase(),c=$('qc').value,s=$('q
  let a=ING.filter(x=>(!c||x.cat===c)&&(!q||(x.ing+x.cat+x.prods.map(p=>p.n+p.br).join()).toLowerCase().includes(q)));
  if(s==='nf')a=[...a].sort((p,r)=>p.nf-r.nf||r.n-p.n);if(s==='tv')a=[...a].sort((p,r)=>r.tv/r.n-p.tv/p.n||r.n-p.n);
  const list=showAll||q||c?a:a.slice(0,10);
- $('tops').innerHTML=ING.slice(0,3).map((x,i)=>`<button type="button" data-ing="${esc(x.ing)}" aria-pressed="${x.ing===sel}"><span>${i+1}위</span><strong>${esc(short(x.ing))}</strong><em>${x.n}<small>회</small></em></button>`).join('');
- $('rank').innerHTML=list.map(x=>`<li><button type="button" data-ing="${esc(x.ing)}" aria-pressed="${x.ing===sel}"><span class="no">${RK.get(x.ing)}</span><span class="nm">${esc(short(x.ing))}<small>${esc(x.cat)}${x.nf<=3?'<u>경쟁 적음</u>':''}</small></span><span class="bar"><i style="width:${(x.n/MX*100).toFixed(1)}%"></i></span><span class="v">${x.n}회</span></button></li>`).join('')||'<li class="noitem">찾는 원료가 없습니다. 다른 말로 찾아보세요.</li>';
+ setTops(ING.slice(0,3).map((x,i)=>`<button type="button" data-ing="${esc(x.ing)}" aria-pressed="${x.ing===sel}"><span>${i+1}위</span><strong>${esc(short(x.ing))}</strong><em>${x.n}<small>회</small></em><span class="tp">${esc((x.prods[0]||{}).n||'')}</span></button>`).join(''));
+ setRank(list.map(x=>`<li><button type="button" data-ing="${esc(x.ing)}" aria-pressed="${x.ing===sel}"><span class="no">${RK.get(x.ing)}</span><span class="nm">${esc(short(x.ing))}<small>${esc(x.cat)}${x.nf<=3?'<u>경쟁 적음</u>':''}</small></span><span class="bar"><i style="width:${(x.n/MX*100).toFixed(1)}%"></i></span><span class="v">${x.n}회</span></button></li>`).join('')||'<li class="noitem">찾는 원료가 없습니다. 다른 말로 찾아보세요.</li>');
  $('more').hidden=!!(q||c);$('more').textContent=showAll?'상위 10개만 보기':'전체 원료 '+ING.length+'개 보기';}
 function why(x){const a=[];if(x.tv/x.n>=.5)a.push('TV홈쇼핑 비중이 높고');else a.push('T커머스에서 자주 반복되고');if(x.pr>=5)a.push('저녁·아침 황금 시간대에 '+x.pr+'번 나왔습니다');else a.push(x.chn+'개 채널에 나왔습니다');let s=a.join(' ')+'.';if(x.gs)s+=' 온라인(GS샵 랭킹)에서도 보입니다.';if(x.nf<=3)s+=' 아직 브랜드가 적어 틈이 있습니다.';else if(x.nf>=8)s+=' 브랜드가 많아 차별화가 필요합니다.';return s}
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
@@ -282,19 +401,20 @@ const hk=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h
 const keyOf=it=>(it.kind==='ing'?'i_':'p_')+hk(it.kind+'|'+it.ing+'|'+(it.url||it.name||''));
 const saved=it=>MY.has(keyOf(it));
 const saveBtn=(it,label)=>`<button type="button" class="save" data-it="${esc(JSON.stringify(it))}" aria-pressed="${saved(it)}">${BM}${saved(it)?'저장됨':(label||'저장')}</button>`;
-function detail(){const x=ING.find(i=>i.ing===sel),tv=Math.round(x.tv/x.n*100),g=GQ[x.ing]||[short(x.ing)];
+function detail(){detail0();fxDetail()}
+function detail0(){const x=ING.find(i=>i.ing===sel),tv=Math.round(x.tv/x.n*100),g=GQ[x.ing]||[short(x.ing)];
  $('detail').innerHTML=`<div class="dhead"><div><div class="cat">${esc(x.cat)}</div><h2>${esc(short(x.ing))}</h2></div>${saveBtn({kind:'ing',ing:x.ing},'원료 저장')}</div><p class="why">${esc(why(x))}</p>
  <div class="kpi"><div><b>${x.n}회</b><span>홈쇼핑 방송</span></div><div><b>${x.chn}개</b><span>방송 채널</span></div><div><b>${x.nf}개</b><span>경쟁 브랜드</span></div></div>
  <div class="mix" role="img" aria-label="TV홈쇼핑 ${tv}%, T커머스 ${100-tv}%">${tv?`<i style="flex:${Math.max(tv,30)}">TV홈쇼핑 ${tv}%</i>`:''}${tv<100?`<i style="flex:${Math.max(100-tv,30)}">T커머스 ${100-tv}%</i>`:''}</div>
  <p class="lbl">많이 방송된 제품</p><ul class="prods">${x.prods.slice(0,3).map(p=>`<li><span>${esc(p.n)}<em>${esc(p.br)}</em></span><span class="r">${p.c}회<em>${won(p.p)}</em></span></li>`).join('')}</ul>
- <div class="mall"><p><b>건온연B2B 제조 상품</b>${NOMALL[x.ing]||'회원 로그인을 하면 이 원료 상품이 바로 나옵니다.'}</p><a class="btn pri w" href="${mallUrl(x.ing)}" target="_blank" rel="noopener">제조 상품 보기 ↗</a>${g.length>1?`<div class="q">${g.slice(1).map(q=>`<a href="${gSearch(q)}" target="_blank" rel="noopener">${esc(q)}도 찾아보기 ↗</a>`).join('')}</div>`:''}</div>
- <div class="acts"><a class="btn" href="${coup(x.ing)}" target="_blank" rel="noopener">쿠팡 판매순 ↗</a><a class="btn" href="#brand">브랜딩 만들기 →</a></div>
+ <div class="mall"><p><b>건온연B2B 제조 상품</b>${NOMALL[x.ing]||'회원 로그인을 하면 이 원료 상품이 바로 나옵니다.'}</p><a class="btn pri w" href="${mallUrl(x.ing)}" target="_blank" rel="noopener">제조 상품 보기 <i class="ar">↗</i></a>${g.length>1?`<div class="q">${g.slice(1).map(q=>`<a href="${gSearch(q)}" target="_blank" rel="noopener">${esc(q)}도 찾아보기 <i class="ar">↗</i></a>`).join('')}</div>`:''}</div>
+ <div class="acts"><a class="btn" href="${coup(x.ing)}" target="_blank" rel="noopener">쿠팡 판매순 <i class="ar">↗</i></a><a class="btn" href="#brand">브랜딩 만들기 <i class="ar r">→</i></a></div>
  <p class="fine">마음에 드는 상품은 주소를 복사해 <a href="#my">내 리스트</a>에 붙여 넣으세요. 식약처 기능성 인정 여부는 확인이 필요합니다.</p>`;}
 function renderMy(){const all=[...MY.values()];document.querySelectorAll('[data-myn]').forEach(b=>{b.textContent=all.length;b.dataset.n=all.length});
  const ings=ING.map(x=>x.ing).filter(n=>all.some(i=>i.ing===n));
  $('myList').innerHTML=ings.length?ings.map(n=>{const x=ING.find(i=>i.ing===n),ps=all.filter(i=>i.ing===n&&i.kind==='prod').sort((a,b)=>(a.at||0)-(b.at||0)),ingIt=all.find(i=>i.ing===n&&i.kind==='ing');
-  return `<div class="grp"><div class="gh"><div><div class="cat">${esc(x.cat)} · 홈쇼핑 ${x.n}회</div><h3>${esc(short(n))}</h3></div><div class="gb"><a class="btn" href="${mallUrl(n)}" target="_blank" rel="noopener">제조 상품 ↗</a><a class="btn" href="#brand" data-goi="${esc(n)}">브랜딩 →</a>${ingIt?`<button class="x" type="button" data-del="${esc(ingIt.k)}" aria-label="원료 저장 취소">원료 빼기</button>`:''}</div></div>
-  ${ps.length?ps.map(p=>`<div class="it"><input type="text" class="nmi" data-name="${esc(p.k)}" value="${esc(p.name||'')}" aria-label="상품 이름">${/^https:\/\//.test(p.url||'')?`<a class="op" href="${esc(p.url)}" target="_blank" rel="noopener">열기 ↗</a>`:'<span class="op"></span>'}<input type="text" data-memo="${esc(p.k)}" value="${esc(p.memo||'')}" placeholder="메모" aria-label="${esc(p.name)} 메모"><button class="x" type="button" data-del="${esc(p.k)}">삭제</button></div>`).join(''):'<p class="noitem">아직 담은 제조 상품이 없습니다. 위 칸에 상품 주소를 붙여 넣으세요.</p>'}</div>`}).join(''):`<div class="empty"><div><b>아직 담은 것이 없어요</b>건온연B2B에서 상품 주소를 복사해 위 칸에 붙여 넣거나, 요즘 뜨는 원료에서 원료 저장을 누르세요.</div></div>`;}
+  return `<div class="grp"><div class="gh"><div><div class="cat">${esc(x.cat)} · 홈쇼핑 ${x.n}회</div><h3>${esc(short(n))}</h3></div><div class="gb"><a class="btn" href="${mallUrl(n)}" target="_blank" rel="noopener">제조 상품 <i class="ar">↗</i></a><a class="btn" href="#brand" data-goi="${esc(n)}">브랜딩 <i class="ar r">→</i></a>${ingIt?`<button class="x" type="button" data-del="${esc(ingIt.k)}" aria-label="원료 저장 취소">원료 빼기</button>`:''}</div></div>
+  ${ps.length?ps.map(p=>`<div class="it"><input type="text" class="nmi" data-name="${esc(p.k)}" value="${esc(p.name||'')}" aria-label="상품 이름">${/^https:\/\//.test(p.url||'')?`<a class="op" href="${esc(p.url)}" target="_blank" rel="noopener">열기 <i class="ar">↗</i></a>`:'<span class="op"></span>'}<input type="text" data-memo="${esc(p.k)}" value="${esc(p.memo||'')}" placeholder="메모" aria-label="${esc(p.name)} 메모"><button class="x" type="button" data-del="${esc(p.k)}">삭제</button></div>`).join(''):'<p class="noitem">아직 담은 제조 상품이 없습니다. 위 칸에 상품 주소를 붙여 넣으세요.</p>'}</div>`}).join(''):`<div class="empty"><div><b>아직 담은 것이 없어요</b>건온연B2B에서 상품 주소를 복사해 위 칸에 붙여 넣거나, 요즘 뜨는 원료에서 원료 저장을 누르세요.</div></div>`;}
 async function put(it){it.k=keyOf(it);it.at=it.at||Date.now();MY.set(it.k,it);renderMy();detail();if(dbc){try{await dbc.doc(it.k).set(it)}catch(e){}}else store.set('my',Object.fromEntries(MY))}
 async function del(k){MY.delete(k);renderMy();detail();if(dbc){try{await dbc.doc(k).delete()}catch(e){}}else store.set('my',Object.fromEntries(MY))}
 document.addEventListener('click',e=>{const s=e.target.closest('.save');if(s){const it=JSON.parse(s.dataset.it);const k=keyOf(it);MY.has(k)?del(k):put(it);return}
@@ -370,8 +490,8 @@ function showBrand(f,r,src){
  const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
  $('bOut').innerHTML=`<div class="out"><p class="lbl">${esc(short(f.ing))} 브랜드 컨셉<span class="tag">${src}</span></p><p class="concept">${flag(r.concept)}</p>
  <dl class="rows">${row('타깃',flag(r.persona))}${row('포지셔닝',flag(r.positioning))}${row('핵심 메시지','<ul>'+(r.messages||[]).map(m=>`<li>${flag(m)}</li>`).join('')+'</ul>')}${row('패키지',flag(r.pkg))}${row('차별점',flag(r.diff))}${row('브랜드 색','<div class="sw">'+cols.map(c=>`<span><i style="background:${c.hex}"></i>${esc(c.name)} ${c.hex}</span>`).join('')+'</div>')}${row('출시 전 확인','<ul>'+(r.check||[]).map(m=>`<li>${esc(m)}</li>`).join('')+'<li>식약처 기능성 인정 원료·문구</li></ul>')}</dl>
- <div class="acts" style="margin-top:20px"><a class="btn" href="${mallUrl(f.ing)}" target="_blank" rel="noopener">제조 상품 보기 ↗</a><a class="btn" href="${coup(f.ing)}" target="_blank" rel="noopener">쿠팡 경쟁 제품 ↗</a><button type="button" class="btn all" id="bCopy">글 전체 복사</button><a class="btn pri all" href="#name" id="toName">이 브랜딩으로 이름·로고 만들기 →</a></div></div>`;
- $('toName').addEventListener('click',()=>{pick(f.ing);$('nTone').value=TONES.includes(f.tone)?f.tone:TONES[0];palI=0});}
+ <div class="acts" style="margin-top:20px"><a class="btn" href="${mallUrl(f.ing)}" target="_blank" rel="noopener">제조 상품 보기 <i class="ar">↗</i></a><a class="btn" href="${coup(f.ing)}" target="_blank" rel="noopener">쿠팡 경쟁 제품 <i class="ar">↗</i></a><button type="button" class="btn all" id="bCopy">글 전체 복사</button><a class="btn pri all" href="#name" id="toName">이 브랜딩으로 이름·로고 만들기 <i class="ar r">→</i></a></div></div>`;
+ fxBrand();$('toName').addEventListener('click',()=>{pick(f.ing);$('nTone').value=TONES.includes(f.tone)?f.tone:TONES[0];palI=0});}
 $('bForm').addEventListener('submit',runBrand);
 $('bOut').addEventListener('click',async e=>{const b=e.target.closest('#bCopy');if(!b)return;const t=short(store.get('brand',{f:{ing:sel}}).f.ing)+' 브랜드 컨셉\n'+$('bOut').querySelector('.concept').textContent+'\n\n'+[...$('bOut').querySelectorAll('.rows>div')].map(d=>d.children[0].textContent+': '+([...d.querySelectorAll('li')].map(l=>l.textContent).join(' / ')||d.children[1].textContent)).join('\n');try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch(x){b.textContent='복사가 막혀 있어요. 글을 직접 선택해 복사하세요'}});
 {const b=store.get('brand',null);if(b&&b.f&&b.r&&b.r.concept)try{showBrand(b.f,b.r,'지난 작업')}catch(e){}}
@@ -379,7 +499,7 @@ const ICONS={leaf:'M12 3C7 5 4 9 4 14c0 3 2 6 5 6 6 0 10-6 10-15-3 0-5 0-7-2z M8
 const PALS=[['#6430e0','#efe8ff','#1f0f47'],['#2f6bff','#eef3ff','#0b1b44'],['#0f8a5f','#ecf6f1','#06301f'],['#c2410c','#fdf2ea','#3b1604'],['#111111','#f4f4f4','#111111']];
 let palI=0,cur=null,list=[];
 
-function renderNames(){$('names').innerHTML=list.map((n,i)=>`<button type="button" class="nm2" data-i="${i}" aria-pressed="${n===cur}"><b>${esc(n.name)}</b><span>${esc(n.en)}</span><span class="mn">${flag(n.meaning)}</span></button>`).join('')}
+function renderNames(){if(list===nmList&&$('names').querySelector('.nm2')){$('names').querySelectorAll('.nm2').forEach((b,i)=>b.setAttribute('aria-pressed',String(list[i]===cur)));return}nmList=list;setTimeout(()=>enter($('names').children,16,45));$('names').innerHTML=list.map((n,i)=>`<button type="button" class="nm2" data-i="${i}" aria-pressed="${n===cur}"><b>${esc(n.name)}</b><span>${esc(n.en)}</span><span class="mn">${flag(n.meaning)}</span></button>`).join('')}
 $('names').addEventListener('click',e=>{const c=e.target.closest('.nm2');if(!c)return;cur=list[+c.dataset.i];renderNames();draw()});
 async function runName(e){e.preventDefault();const ing=$('nIng').value,tone=$('nTone').value,key=$('nKey').value.trim(),b=store.get('brand',null);
  const btn=$('nGo');btn.disabled=true;btn.innerHTML='<span class="spin"></span>만드는 중';let src='AI 초안';
@@ -403,18 +523,18 @@ function draw(){const ps=pals();if(palI>=ps.length)palI=0;
  $('pal').innerHTML=ps.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="${i===palI}" aria-label="색 조합 ${i+1}"><i style="background:linear-gradient(135deg,${p[0]} 50%,${p[1]} 50%)"></i></button>`).join('');
  if(!cur){$('logos').innerHTML='<div class="empty" style="grid-column:1/-1;min-height:120px">이름을 고르면 로고 시안이 그려집니다.</div>';return}
  $('lgFor').textContent=cur.name+' 로고 시안';
- $('logos').innerHTML=STY.map((s,i)=>`<div class="lg">${svg(cur,i,ps[palI])}<div class="cap"><span>${s}</span>${dl?`<button type="button" data-dl="${i}">SVG 저장</button>`:''}</div></div>`).join('');}
+ $('logos').innerHTML=STY.map((s,i)=>`<div class="lg">${svg(cur,i,ps[palI])}<div class="cap"><span>${s}</span>${dl?`<button type="button" data-dl="${i}">SVG 저장</button>`:''}</div></div>`).join('');fxLogos()}
 $('logos').addEventListener('click',async e=>{const b=e.target.closest('[data-dl]');if(!b||!dl||!cur)return;try{await dl.save({filename:((cur.en||'logo')+'-'+(+b.dataset.dl+1)+'.svg').replace(/[^\w.-]/g,'_'),data:new Blob([svg(cur,+b.dataset.dl,pals()[palI])],{type:'image/svg+xml'})});b.textContent='저장됨'}catch(err){b.textContent='저장 안 됨'}});
 const sn=store.get('names',null);if(sn&&sn.list&&sn.list.length){list=sn.list;cur=list[0];renderNames();$('nSrc').textContent='지난 작업 · 상표 등록 가능 여부는 키프리스에서 확인'}
 draw();
 const V=['trend','brand','name','my'];
-function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'trend';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.steps a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),v=V.includes(h)?h:'trend';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.steps a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);fxRoute(v)}
 addEventListener('hashchange',route);
 const mq=matchMedia('(prefers-color-scheme:dark)'),R=document.documentElement;
 const isDark=()=>(R.dataset.mode||R.dataset.theme||(mq.matches?'dark':'light'))==='dark';
 function paint(){const d=isDark();document.querySelectorAll('[data-setmode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.setmode==='dark')===d)));$('modeM').setAttribute('aria-label',d?'라이트 모드로 바꾸기':'다크 모드로 바꾸기');$('modeM').querySelector('use').setAttribute('href',d?'#s-sun':'#s-moon')}
-function setMode(m){R.dataset.mode=m;store.set('mode',m);paint()}
-document.querySelectorAll('[data-setmode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.setmode)));$('modeM').addEventListener('click',()=>setMode(isDark()?'light':'dark'));
+function setMode(m,e){if((m==='dark')===isDark()){R.dataset.mode=m;store.set('mode',m);return}swapMode(()=>{R.dataset.mode=m;store.set('mode',m);paint()},e)}
+document.querySelectorAll('[data-setmode]').forEach(b=>b.addEventListener('click',e=>setMode(b.dataset.setmode,e)));$('modeM').addEventListener('click',e=>setMode(isDark()?'light':'dark',e));
 mq.addEventListener('change',paint);const themeWatch=new MutationObserver(paint);themeWatch.observe(R,{attributes:true,attributeFilter:['data-theme']});paint();
 pick(sel);route();
 renderMy();
