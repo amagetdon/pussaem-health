@@ -241,6 +241,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:4px soli
 @media(prefers-reduced-motion:reduce){.btn:hover,.save:hover,.chip:hover,.nm2:hover,.lg:hover,.tops button:hover,.lg:hover svg,.rank button:hover .nm{transform:none}}
 @media(max-width:1180px) and (min-width:861px){.detail h2{font-size:30px}}
 @media(max-width:600px){.tops{gap:10px}.tops button{min-height:140px;padding:16px}.tops button:first-child{min-height:158px;padding:20px}.tops button:first-child::before{width:165px;right:-26px;top:46%}.kpi div{padding:12px 4px 12px 12px}.kpi b{font-size:25px}.detail h2{font-size:28px}.boxh{padding:16px 18px}}
+.tg .tr{margin-top:14px}.tg .tr>span{display:block;color:var(--sub);font-size:14px;font-weight:600;margin-bottom:7px}.tg .tr small{color:var(--mute);font-weight:500;font-size:13px;margin-left:4px}
+.tg .chip{padding:0 14px}.who{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--accS);color:var(--sub);font-size:14px;line-height:1.5}.who b{display:block;color:var(--ink);font-size:16px}
 .ai{margin-top:18px;padding:18px 26px}@media(max-width:640px){.ai{padding:16px 18px}}.ai summary{cursor:pointer;font-weight:700}.ai summary span{font-weight:500;color:var(--mute);margin-left:8px}
 .ai ol{margin:14px 0;padding-left:20px;color:var(--sub);line-height:1.8}.ai ol a{color:var(--acc);text-decoration:underline}
 .ai .kr{display:flex;gap:8px;flex-wrap:wrap}.ai .kr input{flex:1 1 220px;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--ink);font:inherit}.ai p{margin:12px 0 0}
@@ -281,7 +283,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:4px soli
 <div class="grid b">
 <form class="box form" id="bForm">
 <div class="f"><label for="bIng">원료</label><select id="bIng"></select></div>
-<div class="f"><span class="t">타깃</span><div class="chips" id="bTarget"></div></div>
+<div class="f tg"><span class="t">타깃</span>
+<div class="tr"><span id="lSex">성별</span><div class="chips" id="bSex" role="group" aria-labelledby="lSex"></div></div>
+<div class="tr"><span id="lAge">나이대 <small>여러 개 가능</small></span><div class="chips" id="bAge" role="group" aria-labelledby="lAge"></div></div>
+<div class="tr"><span id="lLife">생활 유형 <small>여러 개 가능</small></span><div class="chips" id="bLife" role="group" aria-labelledby="lLife"></div></div>
+<p class="who">이런 분께 팝니다 <b id="bWho" aria-live="polite"></b></p></div>
 <div class="f"><span class="t">판매 채널</span><div class="chips" id="bCh"></div></div>
 <div class="f"><label for="bPrice">가격대</label><select id="bPrice"><option>3만원 이하</option><option selected>3~6만원</option><option>6~10만원</option><option>10만원 이상</option></select></div>
 <div class="f"><span class="t">톤</span><div class="chips" id="bTone"></div></div>
@@ -439,7 +445,31 @@ const TONES=['신뢰·전문','따뜻한 일상','프리미엄','젊고 경쾌�
 function chips(id,list,multi,def){const el=$(id);el.innerHTML=list.map(t=>`<button type="button" class="chip" aria-pressed="${def.includes(t)}">${t}</button>`).join('');
  el.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(!multi)el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed',String(!multi||c.getAttribute('aria-pressed')!=='true'))});}
 const val=id=>[...$(id).querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent);
-chips('bTarget',['4060 여성','3040 직장인','시니어','남성','운동하는 2030','수험생 부모'],true,['4060 여성']);
+// 타깃: 성별 하나 + 나이대 여러 개 + 생활 유형 여러 개
+const AGES=['20대','30대','40대','50대','60대 이상'],GENDERS=['여성','남성','남녀 모두'];
+// 이름: [성별·나이를 넣어 부르는 말, 어떤 사람인지, 무엇을 앞세울지]
+const LIFE={
+'주부':[(a,g)=>`${a} ${g==='남성'?'남성 ':''}주부`,'집안일을 챙기느라 내 몫은 늘 뒤로 미루는 분','식탁에 두고 하루 한 번이면 되는 간단함'],
+'직장인':[(a,g)=>`${a} ${g} 직장인`,'출근 준비와 야근 사이에 영양제를 자주 빠뜨리는 분','가방에 넣고 다니는 간편함'],
+'자영업자':[(a,g)=>`${a} ${g} 자영업자`,'가게를 지키느라 끼니와 영양제 시간이 들쭉날쭉한 분','계산대 옆에 두고 바로 먹는 낱개 포장'],
+'육아 중':[(a,g)=>`${a} ${g==='여성'?'육아맘':g==='남성'?'육아대디':'육아 부모'}`,'아이를 먼저 챙기고 나면 내 것은 잊어버리는 분','한 손으로 뜯어 바로 먹는 편한 포장'],
+'수험생 부모':[(a,g)=>`${a} 수험생 ${g==='여성'?'엄마':g==='남성'?'아빠':'부모'}`,'아이 책상 위에 올려 둘 제품을 직접 고르는 분','원료와 원산지를 숨기지 않는 라벨'],
+'대학생·취준생':[(a,g)=>`${a} ${g} 대학생·취준생`,'한 달 예산 안에서 꼭 필요한 것만 고르는 분','부담 없는 소용량 구성'],
+'운동하는 사람':[(a,g)=>`운동하는 ${a} ${g||'성인'}`,'운동 기록처럼 먹는 것도 꼼꼼히 관리하는 분','한눈에 보이는 1회 함량'],
+'교대·야간 근무':[(a,g)=>`교대 근무하는 ${a} ${g||'직장인'}`,'먹는 시간이 매일 달라 챙기는 순서를 놓치는 분','요일과 횟수를 표시한 소포장'],
+'은퇴 후 생활':[(a,g)=>`은퇴한 ${a} ${g||'부부'}`,'여러 통을 챙기기 번거롭고 작은 글씨가 불편한 분','큰 글씨와 쉬운 개봉']};
+const AGEH={'20대':'후기와 가격을 여러 곳에서 비교하고 작은 구성부터 사 봅니다','30대':'바쁜 시간에 휴대폰으로 골라 첫 화면만 보고 정하는 일이 많습니다','40대':'본인 것과 가족 것을 함께 골라 묶음 구성을 살핍니다','50대':'홈쇼핑과 온라인을 같이 보며 함량과 구성을 견줍니다','60대 이상':'글씨 크기와 먹는 방법이 쉬운지를 먼저 봅니다'};
+const ageText=a=>{const i=AGES.map((x,n)=>a.includes(x)?n:-1).filter(n=>n>=0);if(!i.length||i.length===5)return '';
+ if(i.length===1)return AGES[i[0]];if(i[i.length-1]-i[0]!==i.length-1)return i.map(n=>AGES[n]).join('·');
+ return i[i.length-1]===4?AGES[i[0]]+' 이상':AGES[i[0]].replace('대','')+'~'+AGES[i[i.length-1]]};
+const tidy=s=>s.replace(/\s+/g,' ').trim(),sexOf=g=>g==='남녀 모두'?'':g||'';
+const whoText=(t,l)=>tidy(LIFE[l]?LIFE[l][0](ageText(t.ages),sexOf(t.gender)):`${ageText(t.ages)} ${sexOf(t.gender)||(ageText(t.ages)?'성인':'성인 모두')}`);
+const readTarget=()=>({gender:val('bSex')[0]||'남녀 모두',ages:val('bAge'),life:val('bLife')});
+const targetNames=t=>t.life.length?t.life.map(l=>whoText(t,l)):[whoText(t)];
+chips('bSex',GENDERS,false,['여성']);chips('bAge',AGES,true,['40대','50대']);chips('bLife',Object.keys(LIFE),true,['주부']);
+const paintTarget=()=>{$('bWho').textContent=targetNames(readTarget()).join(', ')};paintTarget();
+for(const k of ['bSex','bAge','bLife'])$(k).addEventListener('click',paintTarget);
+
 chips('bCh',['스마트스토어','쿠팡','자사몰','공동구매'],true,['스마트스토어']);
 chips('bTone',TONES,false,['신뢰·전문']);
 const BAN=/(치료|예방|완치|특효|완화|개선 효과|낫는|낫게|질병|당뇨|고혈압|항암|부작용 ?없|100%|즉시|기적|의약품|처방|전문의 추천|1위)/g;
@@ -451,18 +481,18 @@ const ctxOf=n=>{const x=ING.find(i=>i.ing===n);return x?{원료:x.ing,홈쇼핑�
 let turn=Math.floor(Math.random()*97);
 const at=(a,k=0)=>a[(turn+k)%a.length];
 const jo=(w,a,b)=>{const c=w.slice(-1).charCodeAt(0);return w+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b)};
-const TG={'4060 여성':['집안일과 일을 함께 챙기느라 내 몫은 늘 뒤로 미루는 분','하루 한 번이면 되는 간단함'],'3040 직장인':['출근 준비와 야근 사이에 영양제를 자주 빠뜨리는 분','가방에 넣고 다니는 간편함'],'시니어':['여러 통을 챙기기 번거롭고 작은 글씨가 불편한 분','큰 글씨와 쉬운 개봉'],'남성':['복잡한 설명보다 핵심만 보고 고르는 분','군더더기 없는 성분 표기'],'운동하는 2030':['운동 기록처럼 먹는 것도 꼼꼼히 관리하는 분','한눈에 보이는 1회 함량'],'수험생 부모':['아이 책상 위에 올려 둘 제품을 직접 고르는 부모','원료와 원산지를 숨기지 않는 라벨']};
+const ro=w=>{const c=(w.slice(-1).charCodeAt(0)-0xAC00)%28;return w+(c===0||c===8?'로':'으로')};
 const CHN={'스마트스토어':'스마트스토어에서는 상세페이지 첫 화면에 함량과 섭취 방법을','쿠팡':'쿠팡에서는 대표 사진 한 장에 수량과 하루 섭취량을','자사몰':'자사몰에서는 정기구독과 브랜드 이야기를','공동구매':'공동구매에서는 묶음 구성과 기간 한정 혜택을'};
 const TN={'신뢰·전문':{w:['정직한','기본에 충실한','꼼꼼한'],m:['숫자로 보여 주는 라벨','넣은 만큼 적었습니다','기본부터 제대로'],p:['흰 바탕에 남색 글자, 함량 숫자를 가장 크게','무광 흰 통에 색 띠 하나, 원료명과 함량만 앞면에'],c:[['#1f4fd8','#eaf0ff','#ffb400'],['#0b3a6e','#e8f1f8','#19a7a0']]},'따뜻한 일상':{w:['다정한','매일 곁에 두는','편안한'],m:['오늘도 한 번, 나를 챙기는 시간','식탁 위 작은 습관','가족과 함께 먹는 하루 한 번'],p:['크림색 바탕에 손그림 원료, 둥근 글씨','식탁에 두어도 어울리는 낮은 통과 파스텔 라벨'],c:[['#d9622b','#fdf1e7','#7a9e5f'],['#c4566a','#fcebed','#e0a03c']]},'프리미엄':{w:['절제된','선물하고 싶은','깊이 있는'],m:['고르고 골라 담았습니다','선물로 건네기 좋은 한 상자','덜어 낼수록 또렷하게'],p:['짙은 바탕에 금색 얇은 선, 이름만 작게','자석 상자와 낱개 포장, 무늬 없는 단색'],c:[['#8a6a2f','#f6f0e4','#1c1a17'],['#4b2e63','#f1ebf6','#b08d3c']]},'젊고 경쾌한':{w:['가볍고 산뜻한','들고 다니고 싶은','리듬 있는'],m:['하루 한 포, 루틴 완료','가방 속에 쏙','오늘 것 먹었나요?'],p:['진한 원색 두 가지를 반씩, 큰 영문 이름','스틱마다 다른 색, 요일을 적은 포장'],c:[['#6430e0','#ece3ff','#ffcf24'],['#ff4d5e','#ffeceb','#1fb6a6']]},'자연·클린':{w:['담백한','원료가 보이는','덜 넣은'],m:['원료부터 보여 드립니다','꼭 필요한 것만 담아서','원산지를 앞면에 적었습니다'],p:['재생지 느낌 상자에 초록 한 가지, 원료 사진','투명 창으로 내용물이 보이는 상자'],c:[['#2f7d4f','#edf6ef','#d9a441'],['#5b7f2b','#f3f7e9','#8c5a2b']]}};
 const FORMS=['스틱형 1일 1포','작은 알 1일 1정','7일씩 나눈 소포장','한 달분 낱개 포장'];
-function demoBrand(f){turn++;const s=short(f.ing),x=ING.find(i=>i.ing===f.ing),t=TN[f.tone]||TN[TONES[0]],tg=(f.target.length?f.target:['4060 여성']),main=at(tg),who=TG[main]||TG['4060 여성'],ch=f.ch.length?f.ch:['스마트스토어'],top=x&&x.prods[0],form=f.memo||at(FORMS);
+function demoBrand(f){turn++;const s=short(f.ing),x=ING.find(i=>i.ing===f.ing),t=TN[f.tone]||TN[TONES[0]],li=f.life.length?at(f.life):'',main=whoText(f,li),ag=ageText(f.ages)?at(f.ages):'',who=LIFE[li]?LIFE[li].slice(1):['영양제를 처음 고르거나 다시 시작하려는 분','하루 한 번이면 되는 간단함'],ch=f.ch.length?f.ch:['스마트스토어'],top=x&&x.prods[0],form=f.memo||at(FORMS);
  const few=x&&x.nf<=3,many=x&&x.nf>=8,c=at(t.c),pr={'3만원 이하':'처음 사는 사람이 부담 없이 고르는 한 달분','3~6만원':'한두 달분으로 나눈 기본 구성','6~10만원':'두세 달분과 선물 포장을 함께 두는 구성','10만원 이상':'선물 상자를 앞세운 고급 구성'}[f.price];
- return{concept:at([`${main}을 위한 ${at(t.w)} ${s} 브랜드`,`${who[1]}을 앞세운 ${at(t.w)} ${s}`,`${jo(s,'을','를')} 매일의 습관으로 만드는 ${at(t.w)} 브랜드`]),
- persona:`${tg.join(', ')}. 특히 ${who[0]}`,
+ return{concept:at([`${jo(main,'을','를')} 위한 ${at(t.w)} ${s} 브랜드`,`${jo(who[1],'을','를')} 앞세운 ${at(t.w)} ${s}`,`${jo(s,'을','를')} 매일의 습관으로 만드는 ${at(t.w)} 브랜드`]),
+ persona:`${f.target.join(', ')}. ${who[0]}입니다.${ag?' '+jo(ag,'은','는')+' '+AGEH[ag]+'.':''}`,
  positioning:x?`홈쇼핑에 ${x.nf}개 브랜드가 ${x.n}번 나온 원료입니다. ${few?'아직 브랜드가 적으니 원료 이름을 앞세워 먼저 자리를 잡습니다.':many?'브랜드가 많으니 '+main+' 한쪽만 겨냥해 좁게 들어갑니다.':'큰 묶음 대신 '+form+' 구성으로 다르게 보입니다.'} 가격은 ${f.price}, ${pr}으로 잡습니다.`:`${f.price}, ${pr}`,
  messages:[at(t.m),`${s}, ${at(['하루 한 번으로 간단하게','고르기 쉽게','담백하게 담았습니다'])}`.slice(0,24),f.memo?f.memo.slice(0,24):who[1]],
  pkg:`${at(t.p)}. ${form}에 맞춘 크기로 만들고 ${at(['앞면에 하루 섭취량 그림을 넣습니다','뚜껑에 먹는 법을 짧게 적습니다','옆면에 원산지와 함량표를 크게 둡니다'])}.`,
- diff:`${top?`가장 많이 방송된 제품은 "${top.n}"${top.p?`(최저 ${won(top.p)})`:''}입니다. 이와 달리 `:''}${form}, ${who[1]}으로 차이를 냅니다. ${CHN[at(ch)]||CHN['스마트스토어']} 먼저 보여 주세요.`,
+ diff:`${top?`가장 많이 방송된 제품은 "${top.n}"${top.p?`(최저 ${won(top.p)})`:''}입니다. 이와 달리 `:''}${form}, ${ro(who[1])} 차이를 냅니다. ${CHN[at(ch)]||CHN['스마트스토어']} 먼저 보여 주세요.`,
  colors:[{name:'메인',hex:c[0]},{name:'서브',hex:c[1]},{name:'포인트',hex:c[2]}],
  check:['기능성 문구는 식약처 인정 문구 그대로 쓰기',at(['제조사에 최소 수량과 시험성적서 요청하기','함량과 원산지 표시 확인하기','섭취 시 주의사항 문구 넣기']),'이름은 키프리스에서 같은 상표가 있는지 확인하기']}}
 const NT={'신뢰·전문':[['바른','정담','온전','기본','한결','채움','참된','곧은'],['Right','Jeongdam','Whole','Basic','Steady','Fill','True','Straight']],'따뜻한 일상':[['오늘','다정','아침','식탁','하루','포근','곁에','도란'],['Today','Dajeong','Morning','Table','Haru','Cozy','Beside','Doran']],'프리미엄':[['담현','결','서온','noir','고요','윤슬','진담','여백'],['Damhyun','Gyeol','Seoon','Noir','Goyo','Yunseul','Jindam','Margin']],'젊고 경쾌한':[['톡톡','원픽','틱','팝','쏙','루틴','고고','핏'],['Toktok','Onepick','Tick','Pop','Ssok','Routine','Gogo','Fit']],'자연·클린':[['숲결','들녘','초록','맑은','새벽','뿌리','이슬','담백'],['Forest','Field','Green','Clear','Dawn','Root','Dew','Plain']]};
@@ -480,7 +510,7 @@ function demoNames(ing){turn++;const s=short(ing).split('·')[0].replace(/\s/g,'
   else if(k===2)add(w[j]+z[0],e[j]+z[1],`원료를 드러내지 않아 다른 제품으로 넓히기 좋은 이름`);
   else add(/짧/.test(key)?w[j]:w[j]+'하루',e[j]+(/짧/.test(key)?'':' Haru'),`매일 챙기는 습관을 담은 ${tone} 이름`)}
  return o.slice(0,8)}
-async function runBrand(e){e.preventDefault();const f={ing:$('bIng').value,target:val('bTarget'),ch:val('bCh'),price:$('bPrice').value,tone:val('bTone')[0]||TONES[0],memo:$('bMemo').value.trim()};
+async function runBrand(e){e.preventDefault();const f={ing:$('bIng').value,...readTarget(),target:targetNames(readTarget()),ch:val('bCh'),price:$('bPrice').value,tone:val('bTone')[0]||TONES[0],memo:$('bMemo').value.trim()};
  const btn=$('bGo');btn.disabled=true;btn.innerHTML='<span class="spin"></span>만드는 중';let r,src='AI 초안';
  try{if(!sample)throw 0;r=await sample.json(`${RULES}\n너는 건강기능식품 신규 브랜드 기획자다. 아래 조건과 홈쇼핑 경쟁 현황으로 브랜딩 초안을 만들어라.\n조건: ${JSON.stringify(f)}\n경쟁 현황: ${JSON.stringify(ctxOf(f.ing))}\nJSON만 답하라: {"concept":"한 문장","persona":"타깃 한두 문장","positioning":"경쟁 대비 자리","messages":["핵심 메시지 3개, 각 20자 이내"],"pkg":"패키지 방향","diff":"홈쇼핑 경쟁 제품과 다른 점","colors":[{"name":"메인","hex":"#RRGGBB"},{"name":"서브","hex":"#RRGGBB"},{"name":"포인트","hex":"#RRGGBB"}],"check":["출시 전 확인할 것 2~3개"]}`,{modelTier:'default'});}
  catch(err){r=demoBrand(f);src=sample?'자동 초안 · '+((err&&err.ko)||'AI 답을 읽지 못했어요. 다시 눌러 주세요'):'자동 초안'}
